@@ -1319,7 +1319,9 @@
           "title": "BiPC 2: Biopython Sequence Objects",
           "difficulty": "beginner",
           "description": "Use Biopython Seq objects for complement, reverse complement, transcription, and translation.",
-          "required_packages": ["biopython"],
+          "required_packages": [
+            "biopython"
+          ],
           "starter_code": "from Bio.Seq import Seq\n\ndna = Seq(\"ATGCGT\")\n\nprint(\"DNA:\", dna)\nprint(\"Complement:\", dna.complement())\nprint(\"Reverse Complement:\", dna.reverse_complement())\nprint(\"RNA:\", dna.transcribe())\nprint(\"Protein:\", dna.translate())\n",
           "practice_tasks": [
             {
@@ -1353,7 +1355,9 @@
           "title": "BiPC 3: GC Content and Motif Search",
           "difficulty": "intermediate",
           "description": "Measure GC content with Biopython and search for motifs such as start codons.",
-          "required_packages": ["biopython"],
+          "required_packages": [
+            "biopython"
+          ],
           "starter_code": "from Bio.Seq import Seq\nfrom Bio.SeqUtils import gc_fraction\n\ndna = Seq(\"ATGCGTATGACCATG\")\nmotif = \"ATG\"\n\nprint(\"DNA:\", dna)\nprint(\"GC %:\", gc_fraction(dna) * 100)\n\npositions = []\nfor i in range(len(dna) - len(motif) + 1):\n    if str(dna[i:i+len(motif)]) == motif:\n        positions.append(i)\n\nprint(\"Motif positions:\", positions)\n",
           "practice_tasks": [
             {
@@ -1387,7 +1391,9 @@
           "title": "BiPC 4: Reading FASTA Data",
           "difficulty": "intermediate",
           "description": "Create a small FASTA file, parse it with SeqIO, and print sequence name, length, and GC percentage.",
-          "required_packages": ["biopython"],
+          "required_packages": [
+            "biopython"
+          ],
           "starter_code": "from Bio import SeqIO\nfrom Bio.SeqUtils import gc_fraction\n\nfasta_text = \">seq1\\nATGCGCTA\\n>seq2\\nATTTGGCCAA\\n\"\n\nwith open(\"sequence.fasta\", \"w\") as handle:\n    handle.write(fasta_text)\n\nfor record in SeqIO.parse(\"sequence.fasta\", \"fasta\"):\n    gc = gc_fraction(record.seq) * 100\n    print(\"ID:\", record.id)\n    print(\"Sequence:\", record.seq)\n    print(\"Length:\", len(record.seq))\n    print(\"GC %:\", round(gc, 2))\n    print(\"-\")\n",
           "practice_tasks": [
             {
@@ -1421,7 +1427,9 @@
           "title": "BiPC 5: Sequence Alignment and Similarity",
           "difficulty": "intermediate",
           "description": "Compare two DNA sequences with PairwiseAligner and estimate a simple similarity score.",
-          "required_packages": ["biopython"],
+          "required_packages": [
+            "biopython"
+          ],
           "starter_code": "from Bio import Align\n\nseq1 = \"ATGCT\"\nseq2 = \"ATGTT\"\n\naligner = Align.PairwiseAligner()\nscore = aligner.score(seq1, seq2)\n\nprint(\"Sequence 1:\", seq1)\nprint(\"Sequence 2:\", seq2)\nprint(\"Alignment score:\", score)\n\nmatches = 0\nfor a, b in zip(seq1, seq2):\n    if a == b:\n        matches += 1\n\nsimilarity = matches / min(len(seq1), len(seq2)) * 100\nprint(\"Similarity %:\", similarity)\n",
           "practice_tasks": [
             {
@@ -1447,7 +1455,9 @@
           "title": "BiPC 6: Disease Risk with Logistic Regression",
           "difficulty": "challenge",
           "description": "Use a simple classification model to predict disease risk from a numeric lab feature.",
-          "required_packages": ["scikit-learn"],
+          "required_packages": [
+            "scikit-learn"
+          ],
           "starter_code": "from sklearn.linear_model import LogisticRegression\n\nX = [[80], [120], [150], [200]]\ny = [0, 0, 1, 1]\n\nmodel = LogisticRegression()\nmodel.fit(X, y)\n\nprediction = model.predict([[130]])\nprint(\"Prediction for 130:\", prediction[0])\n",
           "practice_tasks": [
             {
@@ -1481,7 +1491,10 @@
           "title": "BiPC 7: Bioinformatics + AI Mini Project",
           "difficulty": "challenge",
           "description": "Combine Biopython sequence analysis with a simple ML prediction to build a starter bioinformatics tool.",
-          "required_packages": ["biopython", "scikit-learn"],
+          "required_packages": [
+            "biopython",
+            "scikit-learn"
+          ],
           "starter_code": "from Bio.Seq import Seq\nfrom Bio.SeqUtils import gc_fraction\nfrom sklearn.linear_model import LogisticRegression\n\ndna = Seq(\"ATGCGCTAATG\")\nprint(\"Protein:\", dna.translate())\nprint(\"GC %:\", gc_fraction(dna) * 100)\n\nmotif = \"ATG\"\npositions = []\nfor i in range(len(dna) - len(motif) + 1):\n    if str(dna[i:i+len(motif)]) == motif:\n        positions.append(i)\nprint(\"Motif positions:\", positions)\n\nX = [[35], [45], [60], [75]]\ny = [0, 0, 1, 1]\nmodel = LogisticRegression()\nmodel.fit(X, y)\n\nrisk_prediction = model.predict([[52]])\nprint(\"Risk prediction:\", risk_prediction[0])\n",
           "practice_tasks": [
             {
@@ -1507,6 +1520,97 @@
               "instructions": "Create a variable risk_label that is \"High risk\" when risk_prediction[0] is 1, otherwise \"Low risk\". Print risk_label.",
               "test_code": "expected = \"High risk\" if risk_prediction[0] == 1 else \"Low risk\"\nassert risk_label == expected\nprint(risk_label)\nprint(\"Practice check complete\")\n",
               "success_message": "You created a readable project output."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turtle_math",
+      "title": "Turtle: Class 6 Math",
+      "examples": [
+        {
+          "id": "turtle_square_perimeter",
+          "title": "Square: perimeter",
+          "difficulty": "beginner",
+          "description": "Class 6 math with turtle; no loops or conditions. Choose Skulpt (Turtle) in the phone runtime menu. Use Run and compare the drawing and printed answers.",
+          "starter_code": "import turtle\n\nscreen = turtle.Screen()\nscreen.bgcolor(\"white\")\npen = turtle.Turtle()\npen.speed(0)\npen.pensize(3)\n\nside_cm = 5\nscale = 20\nside = side_cm * scale\npen.color(\"blue\")\npen.forward(side)\npen.left(90)\npen.forward(side)\npen.left(90)\npen.forward(side)\npen.left(90)\npen.forward(side)\npen.left(90)\nperimeter_cm = 4 * side_cm\nprint(\"Perimeter:\", perimeter_cm, \"cm\")\n",
+          "practice_tasks": [
+            {
+              "id": "turtle_square_perimeter_explore",
+              "title": "Predict, change, and run",
+              "difficulty": "beginner",
+              "instructions": "Change side_cm from 5 to 4. Predict the perimeter, then Run again. Check for 16 cm and a smaller square. Use Run and check visually; automated practice verification requires Pyodide and does not support turtle.",
+              "test_code": "",
+              "success_message": "Compare your drawing and printed answer with your prediction."
+            }
+          ]
+        },
+        {
+          "id": "turtle_rectangle_area",
+          "title": "Rectangle: area and perimeter",
+          "difficulty": "beginner",
+          "description": "Class 6 math with turtle; no loops or conditions. Choose Skulpt (Turtle) in the phone runtime menu. Use Run and compare the drawing and printed answers.",
+          "starter_code": "import turtle\n\nscreen = turtle.Screen()\nscreen.bgcolor(\"white\")\npen = turtle.Turtle()\npen.speed(0)\npen.pensize(3)\n\nlength_cm = 7\nwidth_cm = 4\nscale = 20\npen.color(\"green\")\npen.forward(length_cm * scale)\npen.left(90)\npen.forward(width_cm * scale)\npen.left(90)\npen.forward(length_cm * scale)\npen.left(90)\npen.forward(width_cm * scale)\npen.left(90)\narea_cm2 = length_cm * width_cm\nperimeter_cm = 2 * (length_cm + width_cm)\nprint(\"Area:\", area_cm2, \"square cm\")\nprint(\"Perimeter:\", perimeter_cm, \"cm\")\n",
+          "practice_tasks": [
+            {
+              "id": "turtle_rectangle_area_explore",
+              "title": "Predict, change, and run",
+              "difficulty": "beginner",
+              "instructions": "Change length_cm to 6 and width_cm to 3. Predict the area and perimeter, then Run again. Check for 18 square cm and 18 cm. Use Run and check visually; automated practice verification requires Pyodide and does not support turtle.",
+              "test_code": "",
+              "success_message": "Compare your drawing and printed answer with your prediction."
+            }
+          ]
+        },
+        {
+          "id": "turtle_triangle_angles",
+          "title": "Equilateral triangle: angles",
+          "difficulty": "beginner",
+          "description": "Class 6 math with turtle; no loops or conditions. Choose Skulpt (Turtle) in the phone runtime menu. Use Run and compare the drawing and printed answers.",
+          "starter_code": "import turtle\n\nscreen = turtle.Screen()\nscreen.bgcolor(\"white\")\npen = turtle.Turtle()\npen.speed(0)\npen.pensize(3)\n\nside = 100\ninterior_angle = 60\nturn_angle = 180 - interior_angle\npen.color(\"purple\")\npen.forward(side)\npen.left(turn_angle)\npen.forward(side)\npen.left(turn_angle)\npen.forward(side)\npen.left(turn_angle)\nangle_sum = 3 * interior_angle\nprint(\"Interior angle sum:\", angle_sum, \"degrees\")\nprint(\"Turtle turn:\", turn_angle, \"degrees\")\n",
+          "practice_tasks": [
+            {
+              "id": "turtle_triangle_angles_explore",
+              "title": "Predict, change, and run",
+              "difficulty": "beginner",
+              "instructions": "Change side from 100 to 80. Predict which measurements change, then Run again. The triangle gets smaller and the angles stay the same. Use Run and check visually; automated practice verification requires Pyodide and does not support turtle.",
+              "test_code": "",
+              "success_message": "Compare your drawing and printed answer with your prediction."
+            }
+          ]
+        },
+        {
+          "id": "turtle_fraction_half",
+          "title": "Fractions: one half",
+          "difficulty": "beginner",
+          "description": "Class 6 math with turtle; no loops or conditions. Choose Skulpt (Turtle) in the phone runtime menu. Use Run and compare the drawing and printed answers.",
+          "starter_code": "import turtle\n\nscreen = turtle.Screen()\nscreen.bgcolor(\"white\")\npen = turtle.Turtle()\npen.speed(0)\npen.pensize(3)\n\nlength_cm = 8\nwidth_cm = 4\nscale = 20\nlength = length_cm * scale\nwidth = width_cm * scale\npen.color(\"blue\")\npen.forward(length)\npen.left(90)\npen.forward(width)\npen.left(90)\npen.forward(length)\npen.left(90)\npen.forward(width)\npen.left(90)\npen.penup()\npen.forward(length / 2)\npen.left(90)\npen.pendown()\npen.color(\"red\")\npen.forward(width)\nwhole_area = length_cm * width_cm\nhalf_area = whole_area / 2\nprint(\"Whole area:\", whole_area, \"square cm\")\nprint(\"One half:\", half_area, \"square cm\")\n",
+          "practice_tasks": [
+            {
+              "id": "turtle_fraction_half_explore",
+              "title": "Predict, change, and run",
+              "difficulty": "beginner",
+              "instructions": "Change length_cm from 8 to 6. Predict the area of each half, then Run again. Each half is 12 square cm. Use Run and check visually; automated practice verification requires Pyodide and does not support turtle.",
+              "test_code": "",
+              "success_message": "Compare your drawing and printed answer with your prediction."
+            }
+          ]
+        },
+        {
+          "id": "turtle_integer_number_line",
+          "title": "Integers: number line",
+          "difficulty": "beginner",
+          "description": "Class 6 math with turtle; no loops or conditions. Choose Skulpt (Turtle) in the phone runtime menu. Use Run and compare the drawing and printed answers.",
+          "starter_code": "import turtle\n\nscreen = turtle.Screen()\nscreen.bgcolor(\"white\")\npen = turtle.Turtle()\npen.speed(0)\npen.pensize(3)\n\nunit = 25\npen.penup()\npen.goto(-100, 0)\npen.pendown()\npen.goto(100, 0)\npen.penup()\npen.goto(0, 0)\npen.dot(8, \"black\")\npen.write(\"0\")\npen.goto(0, 25)\npen.color(\"green\")\npen.pendown()\npen.forward(3 * unit)\npen.dot(8, \"green\")\npen.write(\"+3\")\npen.penup()\npen.goto(3 * unit, 50)\npen.pendown()\npen.color(\"red\")\npen.backward(5 * unit)\npen.dot(8, \"red\")\npen.write(\"-2\")\nfinal_position = 0 + 3 - 5\nprint(\"Final position:\", final_position)\n",
+          "practice_tasks": [
+            {
+              "id": "turtle_integer_number_line_explore",
+              "title": "Predict, change, and run",
+              "difficulty": "beginner",
+              "instructions": "Change the backward distance to 4 * unit, the calculation to 0 + 3 - 4, and the endpoint label to -1. Predict the endpoint and Run again. Use Run and check visually; automated practice verification requires Pyodide and does not support turtle.",
+              "test_code": "",
+              "success_message": "Compare your drawing and printed answer with your prediction."
             }
           ]
         }
